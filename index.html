@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디더블유마켓 상담 신청</title>
+<meta name="description" content="디더블유마켓 무료 상담 신청 — 물류·배차 B2B 문의, 차량·기사 입점·제휴, 더벌잡 제휴·문의, 일반 상담을 30초 만에 접수하세요.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d4ed8">
+<style>
+  :root{
+    --blue:#1d4ed8; --blue-d:#1a41b5; --blue-soft:#eaf1ff; --blue-line:#bfd3fb;
+    --ink:#101828; --ink-2:#344054; --ink-3:#5b6677; --line:#dde3ec; --fill:#f5f7fb;
+    --bg:#f4f7fc; --card:#ffffff; --ok:#067647; --ok-bg:#ecfdf3; --err:#b42318;
+    --radius:20px; --shadow:0 1px 2px rgba(16,24,40,.05), 0 14px 34px -18px rgba(16,24,40,.28);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:
+      radial-gradient(900px 320px at 50% -120px, #dbe7ff 0%, rgba(219,231,255,0) 70%), var(--bg);
+    font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    font-size:17px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere;
+    -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,p,dl,dd,dt,ul,ol,fieldset,legend{margin:0;padding:0;border:0}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none !important}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .topbar-inner{max-width:560px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{flex:none;width:36px;height:36px;border-radius:11px;background:var(--blue);color:#fff;font-weight:900;font-size:15px;letter-spacing:-.02em;display:grid;place-items:center}
+  .brand-name{font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .top-pill{font-size:13.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px calc(36px + env(safe-area-inset-bottom))}
+  .hero{padding:2px 4px 18px}
+  .hero h1{font-size:29px;line-height:1.25;letter-spacing:-.03em;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero p{margin-top:8px;font-size:16.5px;color:var(--ink-2)}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .badge{font-size:13.5px;font-weight:700;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px 22px}
+  .field{margin-top:20px}
+  .field:first-child{margin-top:0}
+  .field > label.lbl, .field > legend.lbl{display:flex;align-items:baseline;gap:6px;font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:9px}
+  .lbl .opt{font-size:13.5px;font-weight:700;color:var(--ink-3)}
+  .lbl .req{font-size:13px;font-weight:800;color:var(--blue)}
+
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .kind{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;font-weight:700;color:var(--ink-2);line-height:1.3;letter-spacing:-.01em;cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+  .kind input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .kind:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px -8px rgba(29,78,216,.75)}
+  .kind:has(input:focus-visible){outline:3px solid var(--blue-line);outline-offset:2px}
+  .kind:active{transform:scale(.985)}
+
+  .inp{display:block;width:100%;min-height:56px;padding:14px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:17px;color:var(--ink);outline:none;transition:border-color .12s,box-shadow .12s}
+  .inp::placeholder{color:#9aa4b2}
+  .inp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.14)}
+  textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
+  .hint{margin-top:6px;font-size:13.5px;color:var(--ink-3)}
+  .err{display:none;margin-top:6px;font-size:14px;font-weight:700;color:var(--err)}
+  .field.invalid .inp{border-color:var(--err)}
+  .field.invalid .kinds{outline:2px solid var(--err);outline-offset:3px;border-radius:14px}
+  .field.invalid .err{display:block}
+
+  .consent{margin-top:22px;padding:15px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--fill)}
+  .consent.invalid{border-color:var(--err)}
+  .consent-row{display:flex;align-items:flex-start;gap:11px;cursor:pointer;min-height:48px}
+  .consent-row input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+  .consent-row span{font-size:15.5px;font-weight:800;line-height:1.4;padding-top:1px}
+  .consent-row small{display:block;font-size:13px;font-weight:600;color:var(--ink-3);margin-top:2px}
+  .consent details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+  .consent summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:14.5px;font-weight:800;color:var(--blue);cursor:pointer}
+  .consent summary::-webkit-details-marker{display:none}
+  .consent summary::after{content:"＋";font-size:18px;font-weight:800}
+  .consent details[open] summary::after{content:"－"}
+  .policy{font-size:13.5px;line-height:1.65;color:var(--ink-2);padding:4px 2px 2px}
+  .policy b{color:var(--ink)}
+  .policy p{margin-top:6px}
+  .policy p:first-child{margin-top:0}
+
+  .submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18.5px;font-weight:900;letter-spacing:-.01em;box-shadow:0 10px 22px -10px rgba(29,78,216,.85);transition:background .12s,transform .08s}
+  .submit:hover{background:var(--blue-d)}
+  .submit:active{transform:scale(.985)}
+  .submit[disabled]{opacity:.65;cursor:default}
+  .submit:focus-visible{outline:3px solid var(--blue-line);outline-offset:3px}
+  .secure{margin-top:12px;text-align:center;font-size:13px;color:var(--ink-3)}
+
+  footer{margin-top:22px;padding:0 6px;font-size:12.5px;line-height:1.7;color:var(--ink-3);text-align:center}
+  footer b{color:var(--ink-2);font-weight:700}
+
+  /* ── 완료 화면 ── */
+  .done{text-align:center;padding:26px 18px 24px}
+  .done .check{width:76px;height:76px;margin:0 auto;border-radius:50%;background:var(--ok-bg);border:2px solid #abefc6;display:grid;place-items:center}
+  .done .check svg{width:38px;height:38px}
+  .done h2{margin-top:14px;font-size:25px;font-weight:900;letter-spacing:-.02em}
+  .done .lead{margin-top:6px;font-size:16px;color:var(--ink-2)}
+  .ticket{display:inline-block;margin-top:16px;padding:9px 16px;border-radius:12px;background:var(--blue-soft);border:1px dashed var(--blue-line);color:var(--blue-d);font-size:17px;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .summary{margin-top:18px;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .summary div{display:flex;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:15px}
+  .summary div:first-child{border-top:0}
+  .summary dt{flex:none;width:74px;color:var(--ink-3);font-weight:700}
+  .summary dd{min-width:0;font-weight:700;color:var(--ink)}
+  .done-actions{display:grid;gap:9px;margin-top:18px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:var(--ink-2)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn:active{transform:scale(.985)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#101828;color:#fff;font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;white-space:nowrap}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   CONFIG — 이 파일에서 바꿀 수 있는 것은 전부 여기 한 곳에 모았습니다.
+   (상호·연락처·주소·접수 저장소·채널 목록) → 여기만 고치면 10초 만에 교체 끝.
+   ════════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  brand: {
+    name: '디더블유마켓',          // 상호
+    mark: 'DW',                    // 로고 글자
+    headline: '상담 신청',         // 첫 화면 제목
+  },
+  operator: {
+    name: '디더블유마켓',
+    ceo: '김동원',
+    bizNo: '111-14-29435',
+    address: '강서구 화곡동 936-6 트러스트503호',
+    phone: '010-5130-1363',
+    email: 'jwt930370@gmail.com',
+  },
+  // 이 페이지가 배포된 주소 (QR·채널 링크의 기준)
+  formUrl: 'https://kdg0135-droid.github.io/dwmarket-lead/',
+  // 유입 채널 꼬리표 — ?src=값 으로 들어옵니다 (기본 direct)
+  channels: [
+    { key: 'yt_ads',   label: '유튜브 광고' },
+    { key: 'meta_fb',  label: '페이스북' },
+    { key: 'meta_ig',  label: '인스타그램' },
+    { key: 'tiktok',   label: '틱톡' },
+    { key: 'naver',    label: '네이버' },
+    { key: 'daangn',   label: '당근' },
+    { key: 'qr_video', label: 'QR코드(영상·인쇄물)' },
+    { key: 'direct',   label: '직접 입력·기타' },
+  ],
+  // 무료 접수 저장소: Google 설문지(내부용) 자동 기록 — 비용 0원.
+  source: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSfWxRjP2T60Sj3A4WvkdVUWG0tOTvRFq5lz9xjJXOxP-lOdYw/formResponse',
+    entries: {
+      kind: 'entry.388549882',
+      company: 'entry.834180436',
+      name: 'entry.620462607',
+      phone: 'entry.1596632834',
+      note: 'entry.1014232607',
+      src: 'entry.1474224138',
+      ticket: 'entry.1090443801',
+      at: 'entry.253605774',
+      consent: 'entry.906733635',
+    },
+    consentValue: '수집·이용 및 제3자 제공에 동의합니다',
+  },
+  kinds: ['물류·배차 B2B 문의', '차량·기사 입점·제휴', '더벌잡 제휴·문의', '일반 상담'],
+  storagePrefix: 'dw_lead:',
+};
+</script>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true" id="brandMark">DW</div>
+      <div class="brand-name" id="brandName">디더블유마켓</div>
+    </div>
+    <span class="top-pill">무료 상담</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <h1><em id="heroHead">상담 신청</em>하세요</h1>
+    <p>5가지만 입력하면 돼요. 약 30초면 끝나요.</p>
+    <div class="badges">
+      <span class="badge">무료 상담</span>
+      <span class="badge">영업일 1일 내 연락</span>
+      <span class="badge">개인정보 안전 보관</span>
+    </div>
+  </section>
+
+  <!-- ═══ 신청 폼 ═══ -->
+  <section class="card" id="formCard" aria-labelledby="formTitle">
+    <h2 id="formTitle" class="sr-only">상담 신청서</h2>
+    <form id="leadForm" novalidate autocomplete="on">
+
+      <fieldset class="field" id="fKind">
+        <legend class="lbl">1. 상담 구분 <span class="req">필수</span></legend>
+        <div class="kinds" id="kindList" role="radiogroup" aria-label="상담 구분"></div>
+        <p class="err" id="eKind">상담 구분을 하나 골라 주세요.</p>
+      </fieldset>
+
+      <div class="field" id="fCompany">
+        <label class="lbl" for="company">2. 회사명 / 상호 <span class="req">필수</span></label>
+        <input class="inp" id="company" name="company" type="text" inputmode="text" autocomplete="organization" placeholder="예) ○○물류 / 개인이면 본인 이름" maxlength="60">
+        <p class="err" id="eCompany">회사명(상호)을 입력해 주세요.</p>
+      </div>
+
+      <div class="field" id="fName">
+        <label class="lbl" for="name">3. 담당자 성함 <span class="req">필수</span></label>
+        <input class="inp" id="name" name="name" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동" maxlength="30">
+        <p class="err" id="eName">담당자 성함을 입력해 주세요.</p>
+      </div>
+
+      <div class="field" id="fPhone">
+        <label class="lbl" for="phone">4. 연락처 <span class="req">필수</span></label>
+        <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" maxlength="20">
+        <p class="hint">상담 연결을 위한 번호예요. 다른 곳에 쓰지 않아요.</p>
+        <p class="err" id="ePhone">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
+      </div>
+
+      <div class="field" id="fNote">
+        <label class="lbl" for="note">5. 한 줄 문의 <span class="opt">선택</span></label>
+        <textarea class="inp" id="note" name="note" rows="3" maxlength="300" placeholder="궁금한 점을 한 줄로 적어 주세요. (예: 주 3회 배차 가능한지 문의드립니다)"></textarea>
+      </div>
+
+      <div class="consent" id="consentBox">
+        <label class="consent-row" for="consent">
+          <input type="checkbox" id="consent" name="consent">
+          <span>개인정보 수집·이용 및 제3자 제공 동의 <span style="color:var(--blue)">(필수)</span>
+            <small>상담 연결을 위해 꼭 필요한 동의예요.</small>
+          </span>
+        </label>
+        <details id="policyBox">
+          <summary>동의서 전문 펼쳐 보기</summary>
+          <div class="policy" id="policyText"></div>
+        </details>
+        <p class="err" id="eConsent">개인정보 수집·이용 및 제3자 제공에 동의해 주세요.</p>
+      </div>
+
+      <button class="submit" id="submitBtn" type="submit">상담 신청 접수하기</button>
+      <p class="secure">🔒 입력하신 정보는 상담 연결 목적으로만 사용됩니다.</p>
+    </form>
+  </section>
+
+  <!-- ═══ 완료 화면 ═══ -->
+  <section class="card done" id="doneCard" hidden aria-live="polite">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.4 4.4L19 7.3"/></svg>
+    </div>
+    <h2>접수 완료됐어요!</h2>
+    <p class="lead">담당자가 영업일 기준 1일 이내에<br>남겨 주신 연락처로 연락드려요.</p>
+    <div class="ticket" id="ticketNo">DW-000000-0000</div>
+    <dl class="summary" id="summary"></dl>
+    <div class="done-actions">
+      <button class="btn primary" type="button" id="copyBtn">접수 내용 복사하기</button>
+      <button class="btn" type="button" id="againBtn">새로 신청하기</button>
+    </div>
+  </section>
+
+  <footer id="footNote"></footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<iframe name="dw_sink" id="dw_sink" title="접수 전송" hidden></iframe>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const OP = CONFIG.operator;
+
+  /* ── 상단 브랜드·안내 문구 CONFIG 반영 ── */
+  document.title = CONFIG.brand.name + ' ' + CONFIG.brand.headline;
+  $('#brandMark').textContent = CONFIG.brand.mark;
+  $('#brandName').textContent = CONFIG.brand.name;
+  $('#heroHead').textContent = CONFIG.brand.headline;
+  $('#footNote').innerHTML =
+    '<b>' + OP.name + '</b> · 대표 ' + OP.ceo + ' · 사업자등록번호 ' + OP.bizNo + '<br>' +
+    OP.address + '<br>상담 대표번호 ' + OP.phone + ' · ' + OP.email;
+  $('#policyText').innerHTML =
+    '<p><b>1. 수집 주체</b> : ' + OP.name + ' (대표 ' + OP.ceo + ', 사업자등록번호 ' + OP.bizNo + ', ' + OP.address + ')</p>' +
+    '<p><b>2. 문의처</b> : ' + OP.phone + ' / ' + OP.email + '</p>' +
+    '<p><b>3. 수집 항목</b> : 상담 구분, 회사명/상호, 담당자 성함, 연락처, 한 줄 문의, 유입 채널</p>' +
+    '<p><b>4. 수집·이용 목적</b> : 상담 연결 및 문의 응대</p>' +
+    '<p><b>5. 보관 기간</b> : 상담 종료 후 1년, 또는 파기 요청 시 즉시 삭제</p>' +
+    '<p><b>6. 제3자 제공</b> : 상담 연결을 위해 필요한 경우 상담 담당자 및 상담에 필요한 제휴사에 제공될 수 있습니다.</p>' +
+    '<p><b>7. 권리 안내</b> : 동의를 거부하실 권리가 있으며, 거부하시면 상담 접수가 제한됩니다.</p>';
+
+  /* ── 상담 구분 버튼(라디오) ── */
+  const kindList = $('#kindList');
+  CONFIG.kinds.forEach(function(k, i){
+    const lb = document.createElement('label');
+    lb.className = 'kind';
+    lb.innerHTML = '<input type="radio" name="kind" value="' + k + '"' + (i === 0 ? '' : '') + '><span>' + k + '</span>';
+    kindList.appendChild(lb);
+  });
+
+  /* ── 유입 채널(src) 자동 인식 ── */
+  function readSrc(){
+    let q;
+    try { q = new URLSearchParams(location.search); } catch(e){ q = new URLSearchParams(''); }
+    const raw = (q.get('src') || q.get('utm_source') || '').toLowerCase().trim();
+    const alias = {
+      yt:'yt_ads', youtube:'yt_ads', yt_ads:'yt_ads', google_ads:'yt_ads',
+      fb:'meta_fb', facebook:'meta_fb', meta:'meta_fb', meta_fb:'meta_fb',
+      ig:'meta_ig', instagram:'meta_ig', meta_ig:'meta_ig',
+      tt:'tiktok', tiktok:'tiktok',
+      naver:'naver', blog:'naver', naver_blog:'naver',
+      daangn:'daangn', karrot:'daangn',
+      qr:'qr_video', qr_video:'qr_video',
+      direct: 'direct', '': 'direct'
+    };
+    const key = alias[raw] || 'direct';
+    const ch = CONFIG.channels.find(function(c){ return c.key === key; }) || {key:'direct', label:'직접 입력·기타'};
+    return { key: ch.key, label: ch.label, raw: raw || 'direct', ref: (document.referrer || '').slice(0, 200) };
+  }
+  const SRC = readSrc();
+  document.documentElement.dataset.src = SRC.key;
+
+  function fmtTime(d){
+    const p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function makeTicket(d){
+    const p = function(n){ return (n < 10 ? '0' : '') + n; };
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let tail = '';
+    for (let i = 0; i < 4; i++) tail += chars[Math.floor(Math.random() * chars.length)];
+    return 'DW-' + String(d.getFullYear()).slice(2) + p(d.getMonth()+1) + p(d.getDate()) + '-' + tail;
+  }
+  function normPhone(v){
+    let s = String(v || '').replace(/[^\d+]/g, '');
+    if (s.indexOf('+82') === 0) s = '0' + s.slice(3);
+    return s.replace(/[^\d]/g, '');
+  }
+
+  /* ── 검증 ── */
+  function setInvalid(id, bad){ $(id).classList.toggle('invalid', !!bad); }
+  function validate(){
+    const kindEl = document.querySelector('input[name="kind"]:checked');
+    const company = $('#company').value.trim();
+    const name = $('#name').value.trim();
+    const phoneDigits = normPhone($('#phone').value);
+    let firstBad = null;
+    setInvalid('#fKind', !kindEl); if (!kindEl) firstBad = firstBad || $('#kindList');
+    setInvalid('#fCompany', !company); if (!company) firstBad = firstBad || $('#company');
+    setInvalid('#fName', !name); if (!name) firstBad = firstBad || $('#name');
+    const phoneOk = /^0\d{8,10}$/.test(phoneDigits);
+    setInvalid('#fPhone', !phoneOk); if (!phoneOk) firstBad = firstBad || $('#phone');
+    const consentOk = $('#consent').checked;
+    $('#consentBox').classList.toggle('invalid', !consentOk);
+    $('#eConsent').style.display = consentOk ? 'none' : 'block';
+    if (!consentOk) firstBad = firstBad || $('#consent');
+    if (firstBad){ firstBad.scrollIntoView({behavior:'smooth', block:'center'}); try { firstBad.focus({preventScroll:true}); } catch(e){} }
+    return firstBad ? null : {
+      kind: kindEl.value, company: company, name: name, phone: phoneDigits,
+    };
+  }
+
+  /* ── Google 설문지(내부 접수 DB)로 숨은 전송 — 비용 0원 ── */
+  function sendToStore(p){
+    const src = CONFIG.source;
+    if (!src || !src.action) return Promise.resolve(false);
+    return new Promise(function(resolve){
+      const frame = document.getElementById('dw_sink');
+      let done = false;
+      const finish = function(ok){ if (done) return; done = true; resolve(ok); };
+      frame.onload = function(){ finish(true); };
+      const f = document.createElement('form');
+      f.method = 'POST'; f.action = src.action; f.target = 'dw_sink';
+      f.style.display = 'none'; f.acceptCharset = 'UTF-8';
+      const add = function(k, v){ if (v === undefined || v === null || v === '') return;
+        const i = document.createElement('input'); i.type = 'hidden'; i.name = src.entries[k]; i.value = v; f.appendChild(i); };
+      add('kind', p.kind); add('company', p.company); add('name', p.name); add('phone', p.phone);
+      add('note', p.note); add('src', p.src); add('ticket', p.id); add('at', p.at);
+      add('consent', src.consentValue);
+      document.body.appendChild(f);
+      try { f.submit(); } catch(e){ finish(false); }
+      setTimeout(function(){ finish(true); try { f.remove(); } catch(e){} }, 5000);
+    });
+  }
+
+  function saveLocal(p){
+    try {
+      localStorage.setItem(CONFIG.storagePrefix + p.id, JSON.stringify(p));
+      localStorage.setItem('dw_last_ticket', p.id);
+    } catch(e){}
+  }
+
+  /* ── 제출 ── */
+  const form = $('#leadForm');
+  const submitBtn = $('#submitBtn');
+  let lastLead = null;
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const v = validate();
+    if (!v) return;
+    const now = new Date();
+    const lead = {
+      id: makeTicket(now),
+      kind: v.kind, company: v.company, name: v.name, phone: v.phone,
+      note: $('#note').value.trim().slice(0, 300),
+      src: SRC.key, srcLabel: SRC.label, srcRaw: SRC.raw, ref: SRC.ref,
+      at: fmtTime(now), atIso: now.toISOString(),
+      url: location.href.slice(0, 300),
+      origin: 'form', status: '신규'
+    };
+    submitBtn.disabled = true;
+    submitBtn.textContent = '접수 중…';
+    lastLead = lead;
+    saveLocal(lead);
+    sendToStore(lead).then(function(){
+      showDone(lead);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '상담 신청 접수하기';
+    });
+  });
+
+  function showDone(p){
+    $('#formCard').hidden = true;
+    $('#hero').hidden = true;
+    $('#doneCard').hidden = false;
+    $('#ticketNo').textContent = p.id;
+    $('#summary').innerHTML =
+      '<div><dt>상담 구분</dt><dd>' + esc(p.kind) + '</dd></div>' +
+      '<div><dt>회사 / 상호</dt><dd>' + esc(p.company) + '</dd></div>' +
+      '<div><dt>담당자</dt><dd>' + esc(p.name) + '</dd></div>' +
+      '<div><dt>연락처</dt><dd>' + esc(p.phone) + '</dd></div>' +
+      (p.note ? '<div><dt>문의 내용</dt><dd>' + esc(p.note) + '</dd></div>' : '') +
+      '<div><dt>접수 시각</dt><dd>' + esc(p.at) + '</dd></div>';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  $('#copyBtn').addEventListener('click', function(){
+    if (!lastLead) return;
+    const t = '[디더블유마켓 상담 접수]\n접수번호: ' + lastLead.id + '\n구분: ' + lastLead.kind +
+      '\n회사/상호: ' + lastLead.company + '\n담당자: ' + lastLead.name + '\n연락처: ' + lastLead.phone +
+      (lastLead.note ? '\n문의: ' + lastLead.note : '') + '\n접수 시각: ' + lastLead.at;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast('복사했어요!'); }, function(){ fallbackCopy(t); });
+    } else fallbackCopy(t);
+  });
+  function fallbackCopy(t){
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('복사했어요!'); } catch(e){ toast('복사가 안 되면 화면을 캡처해 주세요'); }
+    ta.remove();
+  }
+  let toastTimer = null;
+  function toast(msg){
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+  }
+
+  $('#againBtn').addEventListener('click', function(){
+    form.reset();
+    ['#fKind','#fCompany','#fName','#fPhone','#consentBox'].forEach(function(id){ $(id).classList.remove('invalid'); });
+    $('#eConsent').style.display = 'none';
+    $('#doneCard').hidden = true;
+    $('#hero').hidden = false;
+    $('#formCard').hidden = false;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  /* 입력 중 오류 표시 지우기 */
+  form.addEventListener('input', function(ev){
+    const t = ev.target;
+    if (t.name === 'kind'){ setInvalid('#fKind', false); }
+    if (t.id === 'company'){ setInvalid('#fCompany', !t.value.trim()); }
+    if (t.id === 'name'){ setInvalid('#fName', !t.value.trim()); }
+    if (t.id === 'phone'){ setInvalid('#fPhone', false); }
+    if (t.id === 'consent' && t.checked){ $('#consentBox').classList.remove('invalid'); $('#eConsent').style.display = 'none'; }
+  });
+
+  /* 테스트·검증용 노출 (화면에는 안 보임) */
+  window.__DWM = { CONFIG: CONFIG, getSrc: function(){ return SRC; } };
+})();
+</script>
+</body>
+</html>
