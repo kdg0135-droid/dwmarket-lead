@@ -67,6 +67,7 @@
 
   .inp{display:block;width:100%;min-height:56px;padding:14px 15px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:17px;color:var(--ink);outline:none;transition:border-color .12s,box-shadow .12s}
   .inp::placeholder{color:#9aa4b2}
+  .inp.inp-ph-sm::placeholder{font-size:14.5px; letter-spacing:-.01em}
   .inp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,78,216,.14)}
   textarea.inp{min-height:96px;resize:vertical;line-height:1.5}
   .hint{margin-top:6px;font-size:13.5px;color:var(--ink-3)}
@@ -229,15 +230,14 @@ const CONFIG = {
       </fieldset>
 
       <div class="field" id="fCompany">
-        <label class="lbl" for="company">2. 회사명 / 상호 <span class="req">필수</span></label>
-        <input class="inp" id="company" name="company" type="text" inputmode="text" autocomplete="organization" placeholder="예) ○○물류 / 개인이면 본인 이름" maxlength="60">
-        <p class="err" id="eCompany">회사명(상호)을 입력해 주세요.</p>
+        <label class="lbl" for="company">2. 회사명 / 상호 <span class="opt">선택</span></label>
+        <input class="inp inp-ph-sm" id="company" name="company" type="text" inputmode="text" autocomplete="organization" placeholder="예) ○○물류 (개인 신청자는 비워 두세요)" maxlength="60">
       </div>
 
       <div class="field" id="fName">
-        <label class="lbl" for="name">3. 담당자 성함 <span class="req">필수</span></label>
-        <input class="inp" id="name" name="name" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동" maxlength="30">
-        <p class="err" id="eName">담당자 성함을 입력해 주세요.</p>
+        <label class="lbl" for="name">3. 신청자 성함 <span class="req">필수</span></label>
+        <input class="inp inp-ph-sm" id="name" name="name" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동 (제휴·업체는 담당자 성함)" maxlength="30">
+        <p class="err" id="eName">신청자 성함을 입력해 주세요.</p>
       </div>
 
       <div class="field" id="fPhone">
@@ -323,7 +323,7 @@ const CONFIG = {
   $('#policyText').innerHTML =
     '<p><b>1. 수집 주체</b> : ' + OP.name + ' (대표 ' + OP.ceo + ', 사업자등록번호 ' + OP.bizNo + ', ' + OP.address + ')</p>' +
     '<p><b>2. 문의처</b> : ' + OP.phone + ' / ' + OP.email + '</p>' +
-    '<p><b>3. 수집 항목</b> : 상담 구분, 회사명/상호, 담당자 성함, 연락처, 거주지, 한 줄 문의, 유입 채널</p>' +
+    '<p><b>3. 수집 항목</b> : 상담 구분, 회사명/상호, 신청자 성함, 연락처, 거주지, 한 줄 문의, 유입 채널</p>' +
     '<p><b>4. 수집·이용 목적</b> : 상담 연결 및 문의 응대</p>' +
     '<p><b>5. 보관 기간</b> : 상담 종료 후 1년, 또는 파기 요청 시 즉시 삭제</p>' +
     '<p><b>6. 제3자 제공</b> : 상담 연결을 위해 필요한 경우 상담 담당자 및 상담에 필요한 제휴사에 제공될 수 있습니다.</p>' +
@@ -405,7 +405,7 @@ const CONFIG = {
     const phoneDigits = normPhone($('#phone').value);
     let firstBad = null;
     setInvalid('#fKind', !kindEl); if (!kindEl) firstBad = firstBad || $('#kindList');
-    setInvalid('#fCompany', !company); if (!company) firstBad = firstBad || $('#company');
+    setInvalid('#fCompany', false);
     setInvalid('#fName', !name); if (!name) firstBad = firstBad || $('#name');
     const phoneOk = /^0\d{8,10}$/.test(phoneDigits);
     setInvalid('#fPhone', !phoneOk); if (!phoneOk) firstBad = firstBad || $('#phone');
@@ -444,7 +444,7 @@ const CONFIG = {
       f.style.display = 'none'; f.acceptCharset = 'UTF-8';
       const add = function(k, v){ if (v === undefined || v === null || v === '') return;
         const i = document.createElement('input'); i.type = 'hidden'; i.name = src.entries[k]; i.value = v; f.appendChild(i); };
-      add('kind', p.kind); add('company', p.company); add('name', p.name); add('phone', p.phone);
+      add('kind', p.kind); add('company', p.company || '개인'); add('name', p.name); add('phone', p.phone);
       add('location', p.location);
       add('note', p.note); add('src', p.src); add('ticket', p.id); add('at', p.at);
       add('consent', src.consentValue);
@@ -499,8 +499,8 @@ const CONFIG = {
     $('#ticketNo').textContent = p.id;
     $('#summary').innerHTML =
       '<div><dt>상담 구분</dt><dd>' + esc(p.kind) + '</dd></div>' +
-      '<div><dt>회사 / 상호</dt><dd>' + esc(p.company) + '</dd></div>' +
-      '<div><dt>담당자</dt><dd>' + esc(p.name) + '</dd></div>' +
+      (p.company ? '<div><dt>회사 / 상호</dt><dd>' + esc(p.company) + '</dd></div>' : '') +
+      '<div><dt>신청자</dt><dd>' + esc(p.name) + '</dd></div>' +
       '<div><dt>연락처</dt><dd>' + esc(p.phone) + '</dd></div>' +
       '<div><dt>거주지</dt><dd>' + esc(p.location) + '</dd></div>' +
       (p.note ? '<div><dt>문의 내용</dt><dd>' + esc(p.note) + '</dd></div>' : '') +
@@ -512,7 +512,7 @@ const CONFIG = {
   $('#copyBtn').addEventListener('click', function(){
     if (!lastLead) return;
     const t = '[디더블유마켓 상담 접수]\n접수번호: ' + lastLead.id + '\n구분: ' + lastLead.kind +
-      '\n회사/상호: ' + lastLead.company + '\n담당자: ' + lastLead.name + '\n연락처: ' + lastLead.phone +
+      (lastLead.company ? '\n회사/상호: ' + lastLead.company : '') + '\n신청자: ' + lastLead.name + '\n연락처: ' + lastLead.phone +
       '\n거주지: ' + lastLead.location +
       (lastLead.note ? '\n문의: ' + lastLead.note : '') + '\n접수 시각: ' + lastLead.at;
     if (navigator.clipboard && navigator.clipboard.writeText){
@@ -547,7 +547,7 @@ const CONFIG = {
   form.addEventListener('input', function(ev){
     const t = ev.target;
     if (t.name === 'kind'){ setInvalid('#fKind', false); }
-    if (t.id === 'company'){ setInvalid('#fCompany', !t.value.trim()); }
+    if (t.id === 'company'){ setInvalid('#fCompany', false); }
     if (t.id === 'name'){ setInvalid('#fName', !t.value.trim()); }
     if (t.id === 'phone'){ setInvalid('#fPhone', false); }
     if (t.name === 'region' || t.id === 'regionDetail'){ setInvalid('#fRegion', false); }
