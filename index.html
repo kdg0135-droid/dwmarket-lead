@@ -47,6 +47,13 @@
   .worknote b{font-weight:900}
   .worknote strong{font-weight:900;color:var(--blue)}
   .worknote span{font-weight:600;color:var(--ink-2)}
+  /* ── 근무 조건·급여 안내 ── */
+  .condnote{margin-top:8px;padding:11px 13px;border-radius:14px;background:var(--card);border:1.5px solid var(--blue-line);display:grid;gap:7px;font-size:14.5px;line-height:1.5;color:var(--ink);font-weight:800;word-break:keep-all;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .condnote .cond-row{display:flex;align-items:baseline;gap:8px}
+  .condnote .cond-k{flex:none;display:inline-block;padding:1px 8px;border-radius:8px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:900;line-height:1.6;letter-spacing:0;white-space:nowrap}
+  .condnote .cond-v{min-width:0}
+  .condnote .cond-v .nw{white-space:nowrap}
+  .condnote .cond-v small{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px 22px}
   .field{margin-top:20px}
@@ -216,6 +223,10 @@ const CONFIG = {
       <span class="badge">개인정보 안전 보관</span>
     </div>
     <p class="worknote"><b>근무 지역 기준:</b> <strong>서울 · 경기 · 인천</strong> <span>(타 지역 거주자도 수도권 근무 가능 시 신청 가능)</span></p>
+    <div class="condnote" role="note" aria-label="근무 조건·급여 안내">
+      <div class="cond-row"><span class="cond-k">근무 조건</span><span class="cond-v">주 5일 · 주 6일 선택 / <span class="nw">주간·야간 노선별 상이</span></span></div>
+      <div class="cond-row"><span class="cond-k">급여</span><span class="cond-v">월 450~700만 원대 <small>(업무에 따라 상이)</small></span></div>
+    </div>
   </section>
 
   <!-- ═══ 신청 폼 ═══ -->
